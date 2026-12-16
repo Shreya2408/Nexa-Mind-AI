@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
-import { AutomationShowcase } from './components/AutomationShowcase';
+import { BottomCtaSection } from './components/BottomCtaSection';
+import { CoreServicesSection } from './components/CoreServicesSection';
 import { Footer } from './components/Footer';
 import { HeroBanner } from './components/HeroBanner';
 import { HeroSection } from './components/HeroSection';
-import { IntroPreloader } from './components/IntroPreloader';
 import { MissionAndReviews } from './components/MissionAndReviews';
 import { Navbar, type ThemeMode } from './components/Navbar';
+import { PainPointsAndTransformation } from './components/PainPointsAndTransformation';
 import { PortalCursor } from './components/PortalCursor';
-import { ProcessSection } from './components/ProcessSection';
 import { ScopeDrawer } from './components/ScopeDrawer';
-import { ServiceCatalog } from './components/ServiceCatalog';
-import { SupportedTradesSection } from './components/SupportedTradesSection';
 import { ThreeDShowcase } from './components/ThreeDShowcase';
 
 function getInitialTheme(): ThemeMode {
@@ -24,13 +22,16 @@ function getInitialTheme(): ThemeMode {
 }
 
 export function App() {
-  const [introReady, setIntroReady] = useState(false);
+  const introReady = true;
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedIds, setSelectedIds] = useState<string[]>([
-    'local-service-sites',
+    'business-automation',
     'whatsapp-automation',
   ]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeCoreServiceId, setActiveCoreServiceId] = useState<string | null>(
+    '3d-website-development'
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -56,20 +57,17 @@ export function App() {
     setDrawerOpen(true);
   };
 
-  const openDrawerWithAutomationStack = () => {
-    const stackIds = [
-      'erp-crm-automation',
-      'whatsapp-automation',
-      'email-automation',
-    ];
-    setSelectedIds((prev) => Array.from(new Set([...prev, ...stackIds])));
-    setDrawerOpen(true);
+  const handleSelectServiceFromNav = (id: string) => {
+    setActiveCoreServiceId(id);
+    const servicesEl = document.getElementById('services');
+    if (servicesEl) {
+      servicesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300">
-      <IntroPreloader onComplete={() => setIntroReady(true)} />
-      {introReady && <PortalCursor />}
+      <PortalCursor />
 
       <Navbar
         introReady={introReady}
@@ -77,6 +75,8 @@ export function App() {
         onToggleTheme={toggleTheme}
         scopeCount={selectedIds.length}
         onOpenDrawer={() => setDrawerOpen(true)}
+        activeServiceId={activeCoreServiceId}
+        onSelectServiceFromNav={handleSelectServiceFromNav}
       />
 
       <main>
@@ -85,6 +85,7 @@ export function App() {
           introReady={introReady}
           theme={theme}
           onQuickAddService={quickAddService}
+          onOpenDrawer={() => setDrawerOpen(true)}
         />
 
         {/* Preserved Existing 1st Page: Planet-Jumping Orbit Portal */}
@@ -94,29 +95,22 @@ export function App() {
           onQuickAddService={quickAddService}
         />
 
-        <SupportedTradesSection onQuickAddService={quickAddService} />
+        <PainPointsAndTransformation />
 
-        <ServiceCatalog
-          selectedIds={selectedIds}
-          onToggleService={toggleService}
-          onOpenDrawer={() => setDrawerOpen(true)}
+        <CoreServicesSection
+          activeServiceId={activeCoreServiceId}
+          onSelectService={setActiveCoreServiceId}
+          onQuickAddService={quickAddService}
         />
 
         <ThreeDShowcase
-          is3DScoped={selectedIds.includes('portfolios-personal-brands')}
-          onToggle3DScope={() => toggleService('portfolios-personal-brands')}
-        />
-
-        <AutomationShowcase
-          onOpenDrawerWithAutomation={openDrawerWithAutomationStack}
+          is3DScoped={selectedIds.includes('3d-website-development')}
+          onToggle3DScope={() => toggleService('3d-website-development')}
         />
 
         <MissionAndReviews />
 
-        <ProcessSection
-          scopeCount={selectedIds.length}
-          onOpenDrawer={() => setDrawerOpen(true)}
-        />
+        <BottomCtaSection onOpenDrawer={() => setDrawerOpen(true)} />
       </main>
 
       <Footer />

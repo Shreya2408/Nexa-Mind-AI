@@ -34,23 +34,23 @@ export function Footer() {
             <div className="micro-label text-[var(--text-secondary)]">Sections</div>
             <ul className="mt-3 space-y-2 text-[var(--text-primary)]">
               <li>
+                <a href="#pain-points" className="hover:text-[#B08D57]">
+                  Business Challenges
+                </a>
+              </li>
+              <li>
+                <a href="#transformation" className="hover:text-[#B08D57]">
+                  Manual to Automated
+                </a>
+              </li>
+              <li>
                 <a href="#services" className="hover:text-[#B08D57]">
-                  10-Service Catalog
+                  Our Core Services
                 </a>
               </li>
               <li>
                 <a href="#showcase-3d" className="hover:text-[#B08D57]">
                   3D WebGL Showcase
-                </a>
-              </li>
-              <li>
-                <a href="#automation" className="hover:text-[#B08D57]">
-                  Automation Pipeline
-                </a>
-              </li>
-              <li>
-                <a href="#process" className="hover:text-[#B08D57]">
-                  Delivery Process
                 </a>
               </li>
             </ul>
@@ -61,7 +61,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-[var(--text-primary)]">
               <li>
                 <a href="#scope-builder" className="hover:text-[#B08D57]">
-                  Scope Builder
+                  Free Business Audit
                 </a>
               </li>
               <li>
@@ -70,8 +70,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#automation" className="hover:text-[#B08D57]">
-                  WhatsApp &amp; ERP Sync
+                <a href="#services" className="hover:text-[#B08D57]">
+                  AI &amp; WhatsApp Systems
                 </a>
               </li>
             </ul>

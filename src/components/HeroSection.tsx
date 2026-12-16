@@ -31,7 +31,7 @@ const WORLDS: PortalWorld[] = [
     title: 'WEBSITES',
     nextNumber: '[02]',
     nextName: 'Automation',
-    serviceId: 'local-service-sites',
+    serviceId: '3d-website-development',
     summary:
       'Custom-coded local service, landing, and corporate B2B websites built for speed and direct inquiries.',
     portalTag: 'Next Orbit · Business Automation',
@@ -42,7 +42,7 @@ const WORLDS: PortalWorld[] = [
       '03 · Calendar & ERP deal stage updated',
     ],
     facts: [
-      ['Best For:', 'Clinics, salons, law firms, SaaS startups, and local trades.'],
+      ['Best For:', 'Plumbing, Carpentry, Roofing, Landscaping, Kitchen remodeling, HVAC, and Laundry.'],
       ['Deliverables:', '3–14 responsive pages, Google Maps, click-to-WhatsApp & SEO.'],
       ['Turnaround:', '1–2 days for landing pages · 2–4 days for multi-page sites.'],
       ['Guarantee:', 'Tell us what you want to build — we build it for you.'],
@@ -55,7 +55,7 @@ const WORLDS: PortalWorld[] = [
     title: 'AUTOMATION',
     nextNumber: '[03]',
     nextName: '3D WebGL',
-    serviceId: 'erp-crm-automation',
+    serviceId: 'business-automation',
     summary:
       'Small-scale business processes, WhatsApp Business API, email sequences, and ERP/CRM pipeline sync.',
     portalTag: 'Next Orbit · 3D Spatial Web',
@@ -66,7 +66,7 @@ const WORLDS: PortalWorld[] = [
       '03 · 96 instanced orbital nodes (1 draw call)',
     ],
     facts: [
-      ['Best For:', 'Small businesses replacing manual spreadsheets and missed replies.'],
+      ['Best For:', 'Plumbing, Carpentry, Roofing, Landscaping, Kitchen remodeling, HVAC, and Laundry.'],
       ['Channels:', 'Official WhatsApp Business API, email drips, and booking deposits.'],
       ['Systems:', 'Custom ERP/CRM pipelines, lead routing, and invoice triggers.'],
       ['Response:', 'Instant 1.4-second follow-up on every inbound inquiry.'],
@@ -79,7 +79,7 @@ const WORLDS: PortalWorld[] = [
     title: '3D WEBGL',
     nextNumber: '[04]',
     nextName: 'Launch',
-    serviceId: 'portfolios-personal-brands',
+    serviceId: '3d-website-development',
     summary:
       'Interactive 3D websites using Three.js GLSL shaders, instanced geometry, and physics-driven motion.',
     portalTag: 'Next Orbit · Domain & SSL',
@@ -90,7 +90,7 @@ const WORLDS: PortalWorld[] = [
       '03 · UX & mobile speed remediation audit',
     ],
     facts: [
-      ['Best For:', 'Brands, studios, product launches, and portfolios seeking distinction.'],
+      ['Best For:', 'Plumbing, Carpentry, Roofing, Landscaping, Kitchen remodeling, HVAC, and Laundry.'],
       ['Technology:', 'Three.js GLSL shaders, InstancedMesh, and spring physics.'],
       ['Guardrails:', 'DPR capped at 2, zero heavy shadow maps, full touch support.'],
       ['Live Demo:', 'Scroll down to inspect the interactive WebGL GLSL Shader Lab.'],
@@ -103,7 +103,7 @@ const WORLDS: PortalWorld[] = [
     title: 'LAUNCH',
     nextNumber: '[01]',
     nextName: 'Websites',
-    serviceId: 'domain-hosting-ssl',
+    serviceId: 'industry-solutions',
     summary:
       'UI/UX audits, domain registration, DNS routing, fast cloud hosting, and SSL security handover.',
     portalTag: 'Next Orbit · Custom Websites',
@@ -114,7 +114,7 @@ const WORLDS: PortalWorld[] = [
       '03 · Direct WhatsApp & calendar routing',
     ],
     facts: [
-      ['Best For:', 'Outdated slow websites or new domains launching from scratch.'],
+      ['Best For:', 'Plumbing, Carpentry, Roofing, Landscaping, Kitchen remodeling, HVAC, and Laundry.'],
       ['Foundation:', 'SPF/DKIM/DMARC records, edge CDN, and automatic TLS 1.3 SSL.'],
       ['Audit Scope:', 'Desktop + 375px mobile usability and Core Web Vitals fixes.'],
       ['Contact:', BRAND.email],

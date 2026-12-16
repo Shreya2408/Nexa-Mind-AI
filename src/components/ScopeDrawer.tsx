@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { BRAND, SERVICES } from '../data/nexamindData';
+import { BRAND, CORE_SERVICES } from '../data/nexamindData';
 import { submitToSheet } from '../utils/submitToSheet';
 
 interface ScopeDrawerProps {
@@ -55,7 +55,10 @@ export function ScopeDrawer({
 
   if (!isOpen) return null;
 
-  const selectedServices = SERVICES.filter((s) => selectedIds.includes(s.id));
+  const selectedServices = CORE_SERVICES.filter((s) => selectedIds.includes(s.id));
+  const unselectedServices = CORE_SERVICES.filter(
+    (s) => !selectedIds.includes(s.id)
+  );
   const hasDomainService = selectedIds.includes(DOMAIN_SERVICE_ID);
 
   const handleToggleDomainChecker = () => {
@@ -161,8 +164,8 @@ export function ScopeDrawer({
       `Email: ${email}`,
       `WhatsApp: ${whatsapp}`,
       `Target Timeline: ${timeline}`,
-      `Selected Modules (${selectedServices.length}):`,
-      ...selectedServices.map((s) => `- ${s.number} ${s.title}`),
+      `Selected Deliverables (${selectedServices.length}):`,
+      ...selectedServices.map((s, idx) => `- 0${idx + 1} ${s.title}`),
       domainResult ? `Domain Check: ${domainResult.domain} (${domainResult.status})` : '',
       '',
       'Project Brief:',
@@ -237,12 +240,14 @@ export function ScopeDrawer({
                 </div>
                 <ul className="mt-2.5 space-y-1.5 text-xs text-[var(--text-primary)]">
                   {selectedServices.length > 0 ? (
-                    selectedServices.map((s) => (
+                    selectedServices.map((s, idx) => (
                       <li key={s.id} className="flex items-center justify-between">
                         <span>
-                          {s.number}. {s.title}
+                          0{idx + 1}. {s.title}
                         </span>
-                        <span className="text-[var(--text-secondary)]">{s.timeline}</span>
+                        <span className="text-[var(--text-secondary)]">
+                          {s.visualMetric}
+                        </span>
                       </li>
                     ))
                   ) : (
@@ -299,60 +304,79 @@ export function ScopeDrawer({
                 {selectedServices.length === 0 ? (
                   <div className="py-5 text-xs text-[var(--text-secondary)]">
                     <p>
-                      No services selected yet. Add modules from the catalog or
-                      quick-add below:
+                      No deliverables selected yet. Choose from our 7 core
+                      deliverables below:
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {[
-                        'local-service-sites',
-                        'erp-crm-automation',
-                        'whatsapp-automation',
-                      ].map((quickId) => {
-                        const svc = SERVICES.find((s) => s.id === quickId);
-                        if (!svc) return null;
-                        return (
-                          <button
-                            key={svc.id}
-                            type="button"
-                            onClick={() => onToggleService(svc.id)}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-primary)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
-                          >
-                            <Plus className="h-3 w-3 text-[#B08D57]" />
-                            <span>{svc.title}</span>
-                          </button>
-                        );
-                      })}
+                      {CORE_SERVICES.map((svc) => (
+                        <button
+                          key={svc.id}
+                          type="button"
+                          onClick={() => onToggleService(svc.id)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-primary)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3 text-[#B08D57]" />
+                          <span>{svc.title}</span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                 ) : (
-                  <ul className="divide-y divide-[var(--border-hairline)]">
-                    {selectedServices.map((service) => (
-                      <li
-                        key={service.id}
-                        className="flex items-center justify-between gap-3 py-3 text-xs"
-                      >
-                        <div>
-                          <div className="font-semibold text-[var(--text-primary)]">
-                            <span className="mr-2 font-mono text-[#B08D57]">
-                              {service.number}
-                            </span>
-                            {service.title}
-                          </div>
-                          <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                            {service.category} · {service.timeline}
-                          </div>
+                  <>
+                    <ul className="divide-y divide-[var(--border-hairline)]">
+                      {selectedServices.map((service) => {
+                        const orderIndex =
+                          CORE_SERVICES.findIndex((c) => c.id === service.id) + 1;
+                        return (
+                          <li
+                            key={service.id}
+                            className="flex items-center justify-between gap-3 py-3 text-xs"
+                          >
+                            <div>
+                              <div className="font-semibold text-[var(--text-primary)]">
+                                <span className="mr-2 font-mono text-[#B08D57]">
+                                  {String(orderIndex).padStart(2, '0')}
+                                </span>
+                                {service.title}
+                              </div>
+                              <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                                {service.shortDescription}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => onRemoveService(service.id)}
+                              aria-label={`Remove ${service.title}`}
+                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {unselectedServices.length > 0 && (
+                      <div className="mt-4 border-t border-[var(--border-hairline)] pt-3.5">
+                        <div className="mb-2 text-[11px] font-medium text-[var(--text-secondary)]">
+                          Add more deliverables:
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onRemoveService(service.id)}
-                          aria-label={`Remove ${service.title}`}
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
+                        <div className="flex flex-wrap gap-1.5">
+                          {unselectedServices.map((svc) => (
+                            <button
+                              key={svc.id}
+                              type="button"
+                              onClick={() => onToggleService(svc.id)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[#B08D57] cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3 text-[#B08D57]" />
+                              <span>{svc.title}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
 

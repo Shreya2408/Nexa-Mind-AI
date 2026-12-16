@@ -351,86 +351,203 @@ export const CLIENT_REVIEWS: ClientReview[] = [
   },
 ];
 
-export type SupportedTradeIcon =
-  | 'plumbing'
-  | 'carpentry'
-  | 'faucet'
-  | 'roofing'
-  | 'landscaping'
-  | 'hvac'
-  | 'laundry';
+export type CoreServiceIcon =
+  | 'business-automation'
+  | '3d-website'
+  | 'email-automation'
+  | 'whatsapp-automation'
+  | 'ai-agents'
+  | 'marketing-automation'
+  | 'industry-solutions';
 
-export interface SupportedTrade {
+export interface CoreServiceItem {
   id: string;
-  number: string;
   title: string;
-  icon: SupportedTradeIcon;
+  shortDescription: string;
+  tagline: string;
   description: string;
-  highlight: string;
+  offers: string[];
+  buttonLabel: string;
+  icon: CoreServiceIcon;
+  scopeServiceId: string;
+  visualMetric: string;
+  visualNodes: string[];
 }
 
-export const SUPPORTED_TRADES: SupportedTrade[] = [
+export const CORE_SERVICES: CoreServiceItem[] = [
   {
-    id: 'plumbing',
-    number: '01',
-    title: 'Plumbing',
-    icon: 'plumbing',
+    id: 'business-automation',
+    title: 'Business Automation',
+    shortDescription: 'Streamline operations and boost productivity.',
+    tagline: 'Make Your Business Work Smarter, Not Harder.',
     description:
-      'Emergency dispatch booking, leak & pipe repair quote forms, and automated WhatsApp job confirmations.',
-    highlight: '24/7 Dispatch & Quotes',
+      'Streamline your daily operations with intelligent automation systems that eliminate repetitive tasks, reduce manual work, and improve business efficiency.',
+    offers: [
+      'Automated Lead Capture & Management',
+      'CRM & Customer Management Automation',
+      'Appointment & Booking Automation',
+      'Invoice & Payment Reminder Automation',
+      'Business Workflow & Task Automation',
+      'Data Synchronisation & App Integration',
+    ],
+    buttonLabel: 'Explore Business Automation',
+    icon: 'business-automation',
+    scopeServiceId: 'business-automation',
+    visualMetric: '94% Less Manual Entry',
+    visualNodes: [
+      'Lead Form → CRM Record Sync',
+      'Booking Confirmed → Calendar & Invoice',
+      'Payment Due → Automated Reminder',
+    ],
   },
   {
-    id: 'carpentry',
-    number: '02',
-    title: 'Carpentry',
-    icon: 'carpentry',
+    id: '3d-website-development',
+    title: '3D Website Development',
+    shortDescription: 'Create immersive and interactive digital experiences.',
+    tagline: 'Turn Your Online Presence Into a Customer-Generating Asset.',
     description:
-      'Custom woodwork portfolios, project estimation intake, and milestone updates synced to your CRM.',
-    highlight: 'Project Portfolios & Estimates',
+      'Create extraordinary digital experiences with modern, interactive, and visually immersive websites that capture attention, build credibility, and turn visitors into customers.',
+    offers: [
+      'Interactive 3D Websites',
+      'Conversion-Focused Landing Pages',
+      'E-commerce & Portfolio Websites',
+      'Custom Website Design & Development',
+      'Mobile-Responsive Design',
+      'Website Redesign & Optimisation',
+    ],
+    buttonLabel: 'Explore Website Solutions',
+    icon: '3d-website',
+    scopeServiceId: '3d-website-development',
+    visualMetric: '60 FPS WebGL & Sub-1.5s Load',
+    visualNodes: [
+      'Interactive 3D Hero & Spatial Canvas',
+      'Conversion-First Editorial Architecture',
+      'Responsive Desktop, Tablet & Mobile',
+    ],
   },
   {
-    id: 'faucet-services',
-    number: '03',
-    title: 'Faucet Services',
-    icon: 'faucet',
+    id: 'email-automation',
+    title: 'Email Automation',
+    shortDescription: 'Nurture leads and grow customer engagement.',
+    tagline: 'Never Let Another Customer Opportunity Go Cold.',
     description:
-      'Fast fixture repair and replacement booking with instant slot scheduling and automated service reminders.',
-    highlight: 'Quick Fixture Booking',
+      'Build stronger customer relationships with intelligent email systems that automatically respond, nurture leads, send reminders, and keep your business connected with customers.',
+    offers: [
+      'Automated Welcome & Onboarding Emails',
+      'Lead Nurturing Email Sequences',
+      'Customer Follow-up Campaigns',
+      'Appointment & Booking Reminders',
+      'Abandoned Cart Email Automation',
+      'Customer Re-engagement Campaigns',
+    ],
+    buttonLabel: 'Explore Email Automation',
+    icon: 'email-automation',
+    scopeServiceId: 'email-automation',
+    visualMetric: 'Instant Welcome & Drip Sequences',
+    visualNodes: [
+      'Enquiry Received → Instant Reply',
+      'Day 2–7 → Tailored Follow-Up Sequence',
+      'Dormant Lead → Re-engagement Trigger',
+    ],
   },
   {
-    id: 'roofing',
-    number: '04',
-    title: 'Roofing',
-    icon: 'roofing',
+    id: 'whatsapp-automation',
+    title: 'WhatsApp Automation',
+    shortDescription: 'Automate conversations and connect with customers faster.',
+    tagline: 'Turn Every Conversation Into an Opportunity.',
     description:
-      'Storm inspection requests, before-and-after galleries, and high-converting local lead capture.',
-    highlight: 'Inspection Lead Capture',
+      'Connect with customers faster through intelligent WhatsApp automation. Automate conversations, respond to enquiries, manage bookings, and keep customers informed.',
+    offers: [
+      'Automated WhatsApp Responses',
+      'AI-Powered WhatsApp Assistants',
+      'Customer Enquiry & Lead Capture',
+      'Appointment Booking & Reminders',
+      'Order & Payment Notifications',
+      'CRM & Customer Support Integration',
+    ],
+    buttonLabel: 'Explore WhatsApp Solutions',
+    icon: 'whatsapp-automation',
+    scopeServiceId: 'whatsapp-automation',
+    visualMetric: '< 2s Automated WhatsApp Reply',
+    visualNodes: [
+      'Inbound Message → Instant Qualification',
+      'Slot Selected → Booking Confirmation',
+      'Status Update → Live Client Alert',
+    ],
   },
   {
-    id: 'landscaping',
-    number: '05',
-    title: 'Landscaping',
-    icon: 'landscaping',
+    id: 'ai-agents-assistants',
+    title: 'AI Agents & Assistants',
+    shortDescription: 'Build intelligent agents for smarter business operations.',
+    tagline: 'Give Your Business an Intelligent Digital Workforce.',
     description:
-      'Recurring lawn care subscriptions, seasonal cleanup booking, and visual showcase galleries.',
-    highlight: 'Recurring Maintenance Plans',
+      'Bring artificial intelligence into your everyday business operations. Deploy intelligent AI agents that assist customers, answer questions, qualify leads, retrieve information, and support your team.',
+    offers: [
+      'AI Customer Support Agents',
+      'Intelligent Website Chatbots',
+      'AI Lead Qualification Assistants',
+      'AI Sales & Appointment Assistants',
+      'Custom Business Knowledge Assistants',
+      'AI-Powered Workflow Automation',
+    ],
+    buttonLabel: 'Explore AI Solutions',
+    icon: 'ai-agents',
+    scopeServiceId: 'ai-agents-assistants',
+    visualMetric: '24/7 Intelligent Triage & Routing',
+    visualNodes: [
+      'Visitor Question → Knowledge Base Lookup',
+      'Lead Qualified → Calendar Slot Offered',
+      'Team Escalation → Full Context Brief',
+    ],
   },
   {
-    id: 'hvac',
-    number: '06',
-    title: 'HVAC',
-    icon: 'hvac',
+    id: 'marketing-automation',
+    title: 'Marketing Automation',
+    shortDescription: 'Reach the right audience at the right time.',
+    tagline: 'Attract More Opportunities. Nurture Better Relationships.',
     description:
-      'Heating & cooling tune-up scheduling, seasonal maintenance alerts, and automated technician routing.',
-    highlight: 'Seasonal Tune-Up Routing',
+      'Transform your marketing activities into connected, intelligent systems. Automate lead management, customer engagement, campaign workflows, and follow-ups to help your business grow more efficiently.',
+    offers: [
+      'Automated Lead Generation Funnels',
+      'Lead Scoring & Distribution',
+      'Customer Segmentation',
+      'Marketing Campaign Automation',
+      'Automated Review & Feedback Requests',
+      'Marketing Performance Reporting',
+    ],
+    buttonLabel: 'Explore Marketing Solutions',
+    icon: 'marketing-automation',
+    scopeServiceId: 'marketing-automation',
+    visualMetric: 'Closed-Loop Funnel Attribution',
+    visualNodes: [
+      'Ad Click → Segmented Landing Funnel',
+      'Lead Scored → Priority Routing',
+      'Job Complete → Review Request Sent',
+    ],
   },
   {
-    id: 'laundry-services',
-    number: '07',
-    title: 'Laundry Services',
-    icon: 'laundry',
+    id: 'industry-solutions',
+    title: 'Industry Solutions',
+    shortDescription: 'Technology built around the way your business works.',
+    tagline: 'Technology Built Around the Way Your Business Works.',
     description:
-      'Pickup & delivery order forms, wash-and-fold pricing menus, and real-time WhatsApp status updates.',
-    highlight: 'Pickup & Delivery Automation',
+      'Every industry has different challenges. We create customised digital solutions and intelligent workflows designed around your business processes, customer requirements, and operational goals.',
+    offers: [
+      'Home Service Business Automation',
+      'Real Estate Lead & Enquiry Management',
+      'Restaurant & Hospitality Automation',
+      'Healthcare Appointment Workflows',
+      'E-commerce Business Automation',
+      'Professional Services & Agency Solutions',
+    ],
+    buttonLabel: 'Find Your Industry Solution',
+    icon: 'industry-solutions',
+    scopeServiceId: 'industry-solutions',
+    visualMetric: 'Custom-Fit Vertical Workflows',
+    visualNodes: [
+      'Industry Intake → Tailored Qualification',
+      'Field or Clinic Dispatch → Auto Reminders',
+      'Unified Reporting → Clear Growth View',
+    ],
   },
 ];
