@@ -350,3 +350,87 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     scope: 'Landing Page + Email Automation',
   },
 ];
+
+export type SupportedTradeIcon =
+  | 'plumbing'
+  | 'carpentry'
+  | 'faucet'
+  | 'roofing'
+  | 'landscaping'
+  | 'hvac'
+  | 'laundry';
+
+export interface SupportedTrade {
+  id: string;
+  number: string;
+  title: string;
+  icon: SupportedTradeIcon;
+  description: string;
+  highlight: string;
+}
+
+export const SUPPORTED_TRADES: SupportedTrade[] = [
+  {
+    id: 'plumbing',
+    number: '01',
+    title: 'Plumbing',
+    icon: 'plumbing',
+    description:
+      'Emergency dispatch booking, leak & pipe repair quote forms, and automated WhatsApp job confirmations.',
+    highlight: '24/7 Dispatch & Quotes',
+  },
+  {
+    id: 'carpentry',
+    number: '02',
+    title: 'Carpentry',
+    icon: 'carpentry',
+    description:
+      'Custom woodwork portfolios, project estimation intake, and milestone updates synced to your CRM.',
+    highlight: 'Project Portfolios & Estimates',
+  },
+  {
+    id: 'faucet-services',
+    number: '03',
+    title: 'Faucet Services',
+    icon: 'faucet',
+    description:
+      'Fast fixture repair and replacement booking with instant slot scheduling and automated service reminders.',
+    highlight: 'Quick Fixture Booking',
+  },
+  {
+    id: 'roofing',
+    number: '04',
+    title: 'Roofing',
+    icon: 'roofing',
+    description:
+      'Storm inspection requests, before-and-after galleries, and high-converting local lead capture.',
+    highlight: 'Inspection Lead Capture',
+  },
+  {
+    id: 'landscaping',
+    number: '05',
+    title: 'Landscaping',
+    icon: 'landscaping',
+    description:
+      'Recurring lawn care subscriptions, seasonal cleanup booking, and visual showcase galleries.',
+    highlight: 'Recurring Maintenance Plans',
+  },
+  {
+    id: 'hvac',
+    number: '06',
+    title: 'HVAC',
+    icon: 'hvac',
+    description:
+      'Heating & cooling tune-up scheduling, seasonal maintenance alerts, and automated technician routing.',
+    highlight: 'Seasonal Tune-Up Routing',
+  },
+  {
+    id: 'laundry-services',
+    number: '07',
+    title: 'Laundry Services',
+    icon: 'laundry',
+    description:
+      'Pickup & delivery order forms, wash-and-fold pricing menus, and real-time WhatsApp status updates.',
+    highlight: 'Pickup & Delivery Automation',
+  },
+];

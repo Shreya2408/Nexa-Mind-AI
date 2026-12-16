@@ -10,6 +10,7 @@ import { PortalCursor } from './components/PortalCursor';
 import { ProcessSection } from './components/ProcessSection';
 import { ScopeDrawer } from './components/ScopeDrawer';
 import { ServiceCatalog } from './components/ServiceCatalog';
+import { SupportedTradesSection } from './components/SupportedTradesSection';
 import { ThreeDShowcase } from './components/ThreeDShowcase';
 
 function getInitialTheme(): ThemeMode {
@@ -92,6 +93,8 @@ export function App() {
           onOpenDrawer={() => setDrawerOpen(true)}
           onQuickAddService={quickAddService}
         />
+
+        <SupportedTradesSection onQuickAddService={quickAddService} />
 
         <ServiceCatalog
           selectedIds={selectedIds}

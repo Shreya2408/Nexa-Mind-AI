@@ -13,6 +13,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Industries', href: '#supported-services' },
   { label: 'Services', href: '#services' },
   { label: '3D Showcase', href: '#showcase-3d' },
   { label: 'Automation', href: '#automation' },
@@ -36,19 +37,19 @@ export function Navbar({
         introReady ? 'animate-pj-down' : 'opacity-0'
       }`}
     >
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-3.5 sm:px-8">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-4 py-3 sm:px-8 sm:py-3.5">
         <a
           href="#top"
-          className="group flex items-center gap-3 text-[var(--text-primary)] focus:outline-none"
+          className="group flex min-w-0 shrink-0 items-center gap-2.5 text-[var(--text-primary)] focus:outline-none sm:gap-3"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[#1E3F32] transition-colors duration-300 group-hover:border-[#B08D57] dark:text-[#8DB89B]">
-            <NexamindLogo className="h-7 w-7 text-[#5A8C6E]" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[#1E3F32] transition-colors duration-300 group-hover:border-[#B08D57] dark:text-[#8DB89B] sm:h-10 sm:w-10">
+            <NexamindLogo className="h-6 w-6 text-[#5A8C6E] dark:text-[#8DB89B] sm:h-7 sm:w-7" />
           </span>
           <div className="flex flex-col">
-            <span className="font-editorial text-2xl font-semibold leading-none tracking-[-0.02em]">
+            <span className="font-editorial whitespace-nowrap text-xl font-semibold leading-none tracking-[-0.02em] sm:text-2xl">
               Nexa Mind AI
             </span>
-            <span className="text-[10px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+            <span className="whitespace-nowrap text-[9px] tracking-[0.14em] text-[var(--text-secondary)] uppercase sm:text-[10px]">
               Web &amp; Automation
             </span>
           </div>
