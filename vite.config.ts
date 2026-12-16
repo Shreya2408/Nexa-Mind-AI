@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/Nexa-Mind-AI/'
+  base: process.env.GITHUB_ACTIONS ? '/Nexa-Mind-AI/' : '/',
 })
 
