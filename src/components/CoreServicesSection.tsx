@@ -223,10 +223,10 @@ export function CoreServicesSection({
                 </button>
 
                 <a
-                  href="#showcase-3d"
+                  href="#scope-builder"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B08D57] underline-offset-4 hover:underline"
                 >
-                  <span>View Demo &amp; Architecture</span>
+                  <span>Explore Solutions</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>

@@ -3,13 +3,11 @@ import { BottomCtaSection } from './components/BottomCtaSection';
 import { CoreServicesSection } from './components/CoreServicesSection';
 import { Footer } from './components/Footer';
 import { HeroBanner } from './components/HeroBanner';
-import { HeroSection } from './components/HeroSection';
 import { MissionAndReviews } from './components/MissionAndReviews';
 import { Navbar, type ThemeMode } from './components/Navbar';
 import { PainPointsAndTransformation } from './components/PainPointsAndTransformation';
 import { PortalCursor } from './components/PortalCursor';
 import { ScopeDrawer } from './components/ScopeDrawer';
-import { ThreeDShowcase } from './components/ThreeDShowcase';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -88,24 +86,12 @@ export function App() {
           onOpenDrawer={() => setDrawerOpen(true)}
         />
 
-        {/* Preserved Existing 1st Page: Planet-Jumping Orbit Portal */}
-        <HeroSection
-          introReady={introReady}
-          onOpenDrawer={() => setDrawerOpen(true)}
-          onQuickAddService={quickAddService}
-        />
-
         <PainPointsAndTransformation />
 
         <CoreServicesSection
           activeServiceId={activeCoreServiceId}
           onSelectService={setActiveCoreServiceId}
           onQuickAddService={quickAddService}
-        />
-
-        <ThreeDShowcase
-          is3DScoped={selectedIds.includes('3d-website-development')}
-          onToggle3DScope={() => toggleService('3d-website-development')}
         />
 
         <MissionAndReviews />

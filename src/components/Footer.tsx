@@ -49,8 +49,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#showcase-3d" className="hover:text-[#B08D57]">
-                  3D WebGL Showcase
+                <a href="#mission" className="hover:text-[#B08D57]">
+                  Mission &amp; Reviews
                 </a>
               </li>
             </ul>
@@ -65,8 +65,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#showcase-3d" className="hover:text-[#B08D57]">
-                  GLSL Shaders
+                <a href="#services" className="hover:text-[#B08D57]">
+                  3D Websites &amp; Automation
                 </a>
               </li>
               <li>

@@ -26,7 +26,6 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'Challenges', href: '#pain-points' },
   { label: 'Transformation', href: '#transformation' },
-  { label: '3D Showcase', href: '#showcase-3d' },
   { label: 'Scope Builder', href: '#scope-builder' },
 ];
 
