@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, type FormEvent } from 'react';
+import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Calendar, CheckCircle2, Play, ShieldCheck } from 'lucide-react';
 import { submitToSheet } from '../utils/submitToSheet';
 import type { ThemeMode } from './Navbar';
@@ -79,6 +79,32 @@ export function HeroBanner({
   const [apptBooked, setApptBooked] = useState(false);
   const [apptSubmitting, setApptSubmitting] = useState(false);
   const [apptError, setApptError] = useState<string | null>(null);
+  const datePickerRef = useRef<HTMLInputElement | null>(null);
+
+  const isoToMmDdYyyy = (iso: string): string => {
+    const parts = iso.split('-');
+    if (parts.length !== 3) return '';
+    return `${parts[1]}/${parts[2]}/${parts[0]}`;
+  };
+
+  const mmDdYyyyToIso = (val: string): string => {
+    const match = /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(\d{4})$/.exec(
+      val.trim()
+    );
+    if (!match) return '';
+    return `${match[3]}-${match[1]}-${match[2]}`;
+  };
+
+  const openCalendarPicker = () => {
+    const el = datePickerRef.current;
+    if (!el) return;
+    if (typeof el.showPicker === 'function') {
+      el.showPicker();
+    } else {
+      el.focus();
+      el.click();
+    }
+  };
 
   const handleBookAppointment = async (e: FormEvent) => {
     e.preventDefault();
@@ -254,17 +280,42 @@ export function HeroBanner({
                   ) : (
                     <div className="mt-3 space-y-2.5">
                       <div className="grid grid-cols-2 gap-2.5">
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          required
-                          maxLength={10}
-                          value={apptDate}
-                          onChange={(e) => setApptDate(formatMmDdYyyy(e.target.value))}
-                          placeholder="MM/DD/YYYY"
-                          aria-label="Appointment date in MM/DD/YYYY format"
-                          className="w-full border border-[var(--border-hairline)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#B08D57] focus:outline-none"
-                        />
+                        <div className="relative flex items-center">
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            required
+                            maxLength={10}
+                            value={apptDate}
+                            onChange={(e) => setApptDate(formatMmDdYyyy(e.target.value))}
+                            placeholder="MM/DD/YYYY"
+                            aria-label="Appointment date in MM/DD/YYYY format"
+                            className="w-full border border-[var(--border-hairline)] bg-[var(--bg-primary)] py-2 pl-3 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#B08D57] focus:outline-none"
+                          />
+                          <input
+                            ref={datePickerRef}
+                            type="date"
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            value={mmDdYyyyToIso(apptDate)}
+                            onChange={(e) => {
+                              const formatted = isoToMmDdYyyy(e.target.value);
+                              if (formatted) {
+                                setApptDate(formatted);
+                                setApptError(null);
+                              }
+                            }}
+                            className="pointer-events-none absolute right-2 h-0 w-0 opacity-0"
+                          />
+                          <button
+                            type="button"
+                            onClick={openCalendarPicker}
+                            aria-label="Open calendar date picker"
+                            className="absolute right-2 flex h-6 w-6 items-center justify-center text-[#B08D57] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
+                          >
+                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
                         <select
                           value={apptCountry}
                           required
